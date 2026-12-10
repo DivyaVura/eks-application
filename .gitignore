@@ -1,0 +1,33 @@
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Credentials and private keys
+*.pem
+*.key
+kubeconfig
+kubeconfig.*
+
+# Dependencies and generated files
+node_modules/
+dist/
+
+# Terraform plan files
+*.tfplan
+*.plan
