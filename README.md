@@ -1,58 +1,131 @@
-﻿# Todo Application - DevOps Deployment Project
+﻿# Todo Application – End-to-End DevOps Project
 
-A hands-on DevOps project focused on containerizing and deploying a Todo application using Docker, Kubernetes, Terraform, and AWS.
+An end-to-end DevOps project focused on containerizing, deploying, and managing a Todo application on AWS using Docker, Terraform, Kubernetes, and Amazon EKS.
+
+The project covers cloud infrastructure provisioning, containerization, Kubernetes orchestration, application configuration, secrets management, and persistent database storage.
 
 ## Project Overview
 
-This project uses a React frontend and Node.js backend application, with MySQL as the intended database.
+The Todo application consists of a React frontend and Node.js/Express backend, with MySQL as its database.
 
-The objective is to build an end-to-end deployment workflow covering containerization, cloud infrastructure provisioning, Kubernetes orchestration, and CI/CD automation.
+The application is containerized using Docker and deployed on Amazon EKS. AWS infrastructure is provisioned using Terraform, while Kubernetes manifests manage application deployments, services, configuration, secrets, and persistent storage.
 
-## Technologies
+## Technologies Used
 
-- Cloud: AWS
-- Infrastructure as Code: Terraform
-- Containerization: Docker
-- Container Orchestration: Kubernetes / Amazon EKS
-- CI/CD: Jenkins (planned)
-- Version Control: Git and GitHub
-- Frontend: React, Vite
-- Backend: Node.js, Express
-- Database: MySQL
+| Category | Technologies |
+|---|---|
+| Cloud Platform | AWS |
+| Infrastructure as Code | Terraform |
+| Containerization | Docker |
+| Container Orchestration | Kubernetes, Amazon EKS |
+| CI/CD | Jenkins |
+| Version Control | Git, GitHub |
+| Frontend | React, Vite |
+| Backend | Node.js, Express |
+| Database | MySQL |
+| Persistent Storage | AWS EBS, Kubernetes Persistent Volumes |
+| Configuration Management | Kubernetes ConfigMaps and Secrets |
 
 ## Repository Structure
 
-- application/ - Todo application and Docker configuration
-- kubernetes/ - Kubernetes deployment and service manifests
-- terraform/ - AWS infrastructure configuration
-- README.md - Project documentation
+```text
+eks-application/
+│
+├── application/
+│   ├── Dockerfile
+│   └── Todo application source code
+│
+├── kubernetes/
+│   ├── configmap.yml
+│   ├── mysql-deployment.yml
+│   ├── mysql-pvc.yml
+│   ├── mysql-service.yml
+│   ├── storageclass.yml
+│   ├── todo-deployment.yml
+│   └── todo-service.yml
+│
+├── terraform/
+│   ├── EKS infrastructure configuration
+│   └── IAM configuration
+│
+├── .gitignore
+└── README.md
+```
+
+## Implementation
+
+### 1. Application Containerization
+
+- Used a Todo application as the project workload.
+- Created a Dockerfile to containerize the application.
+- Built and tested the Docker image locally.
+- Published the Docker image to Docker Hub.
+
+### 2. AWS Infrastructure Provisioning
+
+- Provisioned AWS infrastructure using Terraform.
+- Configured VPC and networking resources.
+- Created an Amazon EKS cluster.
+- Configured IAM roles and permissions.
+- Configured OIDC integration for the EBS CSI Driver.
+
+### 3. Kubernetes Application Deployment
+
+- Deployed the Todo application on Amazon EKS.
+- Deployed MySQL as the backend database.
+- Created Kubernetes Deployments and Services.
+- Configured application-to-database communication.
+- Exposed the Todo application using a NodePort Service.
+
+### 4. Kubernetes ConfigMaps and Secrets
+
+- Created a ConfigMap to manage non-sensitive application configuration.
+- Created Kubernetes Secrets to manage database credentials.
+- Injected configuration using `envFrom` and `configMapRef`.
+- Injected sensitive values using `secretKeyRef`.
+- Kept actual database credentials out of the Git repository.
+
+### 5. Persistent Storage
+
+- Configured a Kubernetes StorageClass using AWS EBS gp3.
+- Created a PersistentVolumeClaim for MySQL.
+- Integrated the AWS EBS CSI Driver.
+- Verified dynamic EBS volume provisioning.
+- Tested database persistence by adding Todo items and refreshing the application.
+
+## Upcoming Implementations
+
+- Jenkins CI/CD for automated application builds and deployments.
+- Kubernetes Ingress Controller for application routing.
+- Helm Charts for Kubernetes application packaging and deployment.
+- Monitoring and observability using Prometheus and Grafana.
+- Further improvements to deployment automation and security.
 
 ## Project Workflow
 
-1. Test the application locally.
-2. Build and run the application using Docker.
-3. Publish the application source code to GitHub.
+1. Develop and test the application locally.
+2. Containerize the application using Docker.
+3. Push source code to GitHub.
 4. Build and publish the Docker image.
 5. Provision AWS infrastructure using Terraform.
-6. Deploy the application to Amazon EKS using Kubernetes.
-7. Implement CI/CD automation using Jenkins.
+6. Deploy the application and database on Amazon EKS.
+7. Configure ConfigMaps, Secrets, and persistent storage.
+8. Implement Jenkins CI/CD automation.
+9. Configure Ingress and Helm-based deployments.
+10. Implement monitoring and observability.
 
 ## Project Status
 
-In Progress
+**Status: In Progress**
 
-The project is being developed incrementally, with each stage tested before moving to the next.
+The application is deployed successfully on Amazon EKS. Database connectivity, Kubernetes configuration management, secrets management, and persistent storage have been implemented and verified.
 
-## Original Application Attribution
+Additional DevOps automation and Kubernetes capabilities are being developed.
 
-The Todo application is based on Docker's Getting Started Todo App:
+## Acknowledgements
 
-https://github.com/docker/getting-started-todo-app
+The application is based on Docker's Getting Started Todo App.
 
-The original Apache License 2.0 and applicable copyright notices are retained in the application directory.
+Source: https://github.com/docker/getting-started-todo-app
 
-This repository is an independent learning and deployment project.
-
-## Disclaimer
-
-This is a learning project, not a production deployment. AWS resources are managed with cost-conscious practice in mind.
+Original license and copyright notices are retained.
