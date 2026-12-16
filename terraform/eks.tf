@@ -16,9 +16,10 @@ resource "aws_eks_cluster" "main" {
     aws_iam_role_policy_attachment.eks_cluster_policy
   ]
 
-  tags = {
-    Name = var.cluster_name
-  }
+tags = {
+  Name                                  = var.cluster_name
+  "alpha.eksctl.io/cluster-oidc-enabled" = "true"
+}
 }
 
 # Create Managed Node Group
@@ -46,4 +47,18 @@ resource "aws_eks_node_group" "main" {
   tags = {
     Name = "${var.project_name}-node-group"
   }
+}
+
+# Install AWS EBS CSI Driver Add-on
+resource "aws_eks_addon" "ebs_csi_driver" {
+  cluster_name = aws_eks_cluster.main.name
+  addon_name   = "aws-ebs-csi-driver"
+
+  addon_version = "v1.69.0-eksbuild.1"
+
+  service_account_role_arn = aws_iam_role.ebs_csi_driver_role.arn
+
+  depends_on = [
+    aws_iam_role_policy_attachment.ebs_csi_driver_policy
+  ]
 }

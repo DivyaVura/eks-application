@@ -31,3 +31,9 @@ dist/
 # Terraform plan files
 *.tfplan
 *.plan
+
+# Kubernetes secrets
+kubernetes/secret.yml
+kubernetes/secret.yaml
+kubernetes/*secret*.yml
+kubernetes/*secret*.yaml
